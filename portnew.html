@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ashish Gurav – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── CSS Reset & Variables ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #f4f6fa;
+      --surface:   #ffffff;
+      --border:    #e2e8f0;
+      --text:      #1a202c;
+      --muted:     #64748b;
+      --accent:    #3b82f6;
+      --accent2:   #0ea5e9;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
+      --shadow:    0 4px 24px rgba(0,0,0,.09);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,.13);
+      --radius:    16px;
+      --transition: .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Thin top accent bar ── */
+    body::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    /* ── Layout container ── */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Section wrapper ── */
+    section {
+      padding: 72px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Section label ── */
+    .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #eff6ff;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--text);
+      margin-bottom: 36px;
+      line-height: 1.2;
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    #hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      border-top: none;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle geometric background */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 700px 500px at 80% 50%, #dbeafe 0%, transparent 60%),
+        radial-gradient(ellipse 400px 400px at 10% 80%, #e0f2fe 0%, transparent 60%);
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      width: 100%;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 32px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: -.02em;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      font-weight: 400;
+      max-width: 480px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 32px;
+      border-radius: 99px;
+      text-decoration: none;
+      letter-spacing: .03em;
+      box-shadow: 0 4px 16px rgba(59,130,246,.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(59,130,246,.45);
+    }
+
+    /* ══════════════════════════════
+       ABOUT
+    ══════════════════════════════ */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      transition: box-shadow var(--transition);
+    }
+
+    .about-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .about-item .key {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .about-item .val {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ══════════════════════════════
+       SKILLS
+    ══════════════════════════════ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      cursor: default;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(59,130,246,.18);
+      border-color: var(--accent);
+    }
+
+    .skill-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .skill-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .03em;
+    }
+
+    /* ══════════════════════════════
+       HOBBIES
+    ══════════════════════════════ */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .hobby-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      cursor: default;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+      box-shadow: var(--shadow);
+    }
+
+    .hobby-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .hobby-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ══════════════════════════════
+       TRAITS
+    ══════════════════════════════ */
+    .traits-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .trait-tag {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 99px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .trait-tag:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ══════════════════════════════
+       CONTACT
+    ══════════════════════════════ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card .c-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .contact-card a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color var(--transition);
+    }
+
+    .contact-card a:hover { color: var(--accent); }
+
+    .contact-card p {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ══════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 640px) {
+      .about-card    { grid-template-columns: 1fr; }
+      .contact-grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ─────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge">Available for internships &amp; projects</div>
+        <h1 class="hero-name">Ashish Gurav</h1>
+        <p class="hero-sub">FY BTech Student &nbsp;·&nbsp; AI &amp; ML Enthusiast</p>
+        <a href="#contact" class="hero-cta">Say Hello →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ─────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <span class="label">About Me</span>
+      <h2>A Quick Overview</h2>
+      <div class="about-card">
+        <div class="about-item">
+          <span class="key">Education</span>
+          <span class="val">12th Pass (HSC)</span>
+        </div>
+        <div class="about-item">
+          <span class="key">Current Program</span>
+          <span class="val">FY BTech – Undergraduate</span>
+        </div>
+        <div class="about-item">
+          <span class="key">College</span>
+          <span class="val">MIT AOE, Alandi</span>
+        </div>
+        <div class="about-item">
+          <span class="key">Branch</span>
+          <span class="val">Artificial Intelligence &amp; Machine Learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ─────────────────────────── -->
+  <section id="skills">
+    <div class="container">
+      <span class="label">Skills</span>
+      <h2>What I've Learned</h2>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <span class="skill-icon">📊</span>
+          <span class="skill-name">Power BI</span>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🗄️</span>
+          <span class="skill-name">Oracle DB</span>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🌐</span>
+          <span class="skill-name">HTML</span>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🎨</span>
+          <span class="skill-name">CSS</span>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🐍</span>
+          <span class="skill-name">Python</span>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">💾</span>
+          <span class="skill-name">C Language</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOBBIES ─────────────────────────── -->
+  <section id="hobbies">
+    <div class="container">
+      <span class="label">Interests</span>
+      <h2>Hobbies &amp; Passions</h2>
+      <div class="hobbies-grid">
+
+        <div class="hobby-card">
+          <span class="hobby-icon">🎵</span>
+          <span class="hobby-name">Listening to Songs</span>
+        </div>
+
+        <div class="hobby-card">
+          <span class="hobby-icon">🎤</span>
+          <span class="hobby-name">Singing</span>
+        </div>
+
+        <div class="hobby-card">
+          <span class="hobby-icon">🎬</span>
+          <span class="hobby-name">Watching Movies</span>
+        </div>
+
+        <div class="hobby-card">
+          <span class="hobby-icon">🏏</span>
+          <span class="hobby-name">Playing Cricket</span>
+        </div>
+
+        <div class="hobby-card">
+          <span class="hobby-icon">🤸</span>
+          <span class="hobby-name">Kabaddi</span>
+        </div>
+
+        <div class="hobby-card">
+          <span class="hobby-icon">🏊</span>
+          <span class="hobby-name">Swimming</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRAITS ─────────────────────────── -->
+  <section id="traits">
+    <div class="container">
+      <span class="label">Personality</span>
+      <h2>Who I Am</h2>
+      <div class="traits-wrap">
+        <span class="trait-tag">🤝 Team Player</span>
+        <span class="trait-tag">⚡ Quick Learner</span>
+        <span class="trait-tag">🔥 Passionate</span>
+        <span class="trait-tag">🎯 Consistent</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ─────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <span class="label">Contact</span>
+      <h2>Reach Out</h2>
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <div class="c-label">📧 Email</div>
+          <a href="mailto:example@email.com">gurav.ash2007@gmail.com
+</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="c-label">📍 Address</div>
+          <p>Pimple Gurav, Pune – 411061<br>Maharashtra, India</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer>
+    <p>© 2025 Ashish Gurav &nbsp;·&nbsp; Designed with care ✦</p>
+  </footer>
+
+</body>
+</html>
